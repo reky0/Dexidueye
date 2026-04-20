@@ -1,0 +1,7 @@
+{
+  "name": "dexidueye",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}
