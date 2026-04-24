@@ -1,0 +1,59 @@
+// ── Base del ion-badge ───────────────────────────────────────
+// Las clases badge-{type} (bg + color + border-radius pill)
+// vienen de global.scss. Aquí solo controlamos layout interno.
+
+:host {
+  display: contents;
+}
+
+ion-badge {
+  // Reset Ionic defaults
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  line-height: 1;
+
+  // ── Modo default: solo texto ───────────────────────────────
+  &:not(.badge--with-icon):not(.badge--only-icon) {
+    padding: 4px 10px;
+
+    .badge__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+  }
+
+  // ── Modo con icono + texto: tira pill ──────────────────────
+  &.badge--with-icon {
+    gap: 5px;
+    padding: 4px 10px 4px 6px;
+
+    .badge__icon {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .badge__label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: white;
+    }
+  }
+
+  // ── Modo solo icono: contenedor circular 1:1 ──────────────
+  &.badge--only-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%; // refuerza el pill de global.scss
+
+    .badge__icon {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}

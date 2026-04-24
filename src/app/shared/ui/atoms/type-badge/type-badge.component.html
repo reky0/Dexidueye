@@ -1,0 +1,21 @@
+<ion-badge
+  [class]="'badge-' + type"
+  [class.badge--with-icon]="showIcon && !onlyIcon"
+  [class.badge--only-icon]="onlyIcon"
+  [title]="type"
+  >
+
+  @if (showIcon || onlyIcon) {
+    <ion-img
+      class="badge__icon"
+      [src]="'assets/types/icon/' + type.toLowerCase() + '.png'"
+      [alt]="type" />
+  }
+
+  @if (!onlyIcon) {
+    <ion-text class="badge__label">
+      {{ type.toUpperCase() }}
+    </ion-text>
+  }
+
+</ion-badge>
