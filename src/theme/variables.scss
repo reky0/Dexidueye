@@ -1,2 +1,125 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// ============================================================
+// Spectrowl — $variables, maps y funciones
+// Tema: dark neutral + acento verde/naranja Decidueye
+// Solo definiciones, no genera CSS
+// ============================================================
+
+// ------------------------------------------------------------
+// Backgrounds — grises oscuros neutros
+// ------------------------------------------------------------
+$bg-primary:   #0F0F0F;
+$bg-secondary: #1A1A1A;
+$bg-tertiary:  #242424;
+$bg-card:      #2E2E2E;
+$bg-overlay:   rgba(0, 0, 0, 0.75);
+
+// ------------------------------------------------------------
+// Texto
+// ------------------------------------------------------------
+$text-primary:   #F0F0F0;
+$text-secondary: #A0A0A0;
+$text-muted:     #555555;
+
+// ------------------------------------------------------------
+// Acento primario — verde Decidueye (capucha)
+// ------------------------------------------------------------
+$accent:          #3FA129;
+$accent-soft:     rgba(63, 161, 41, 0.15);
+$accent-border:   rgba(63, 161, 41, 0.40);
+$accent-contrast: #0A1F06;
+
+// ------------------------------------------------------------
+// Acento secundario — naranja Decidueye (máscara)
+// ------------------------------------------------------------
+$accent-secondary:          #E8742A;
+$accent-secondary-soft:     rgba(232, 116, 42, 0.15);
+$accent-secondary-border:   rgba(232, 116, 42, 0.40);
+$accent-secondary-contrast: #1A0A00;
+
+// ------------------------------------------------------------
+// Bordes
+// ------------------------------------------------------------
+$border:        rgba(255, 255, 255, 0.07);
+$border-md:     rgba(255, 255, 255, 0.14);
+$border-strong: rgba(255, 255, 255, 0.25);
+
+// ------------------------------------------------------------
+// Border radius
+// ------------------------------------------------------------
+$radius-sm:   6px;
+$radius-md:   10px;
+$radius-lg:   14px;
+$radius-pill: 999px;
+
+// ------------------------------------------------------------
+// Tipos — Gen IX (Scarlet / Violet)
+// ------------------------------------------------------------
+$type-normal:   #9FA19F;
+$type-fire:     #E62829;
+$type-water:    #2980EF;
+$type-grass:    #3FA129;
+$type-electric: #FAC000;
+$type-ice:      #3DCEF3;
+$type-fighting: #FF8000;
+$type-poison:   #9141CB;
+$type-ground:   #915121;
+$type-flying:   #81B9EF;
+$type-psychic:  #EF4179;
+$type-bug:      #91A119;
+$type-rock:     #AFA981;
+$type-ghost:    #704170;
+$type-dragon:   #5060E1;
+$type-dark:     #624D4E;
+$type-steel:    #60A1B8;
+$type-fairy:    #EF70EF;
+
+$type-colors: (
+  'normal':   $type-normal,
+  'fire':     $type-fire,
+  'water':    $type-water,
+  'grass':    $type-grass,
+  'electric': $type-electric,
+  'ice':      $type-ice,
+  'fighting': $type-fighting,
+  'poison':   $type-poison,
+  'ground':   $type-ground,
+  'flying':   $type-flying,
+  'psychic':  $type-psychic,
+  'bug':      $type-bug,
+  'rock':     $type-rock,
+  'ghost':    $type-ghost,
+  'dragon':   $type-dragon,
+  'dark':     $type-dark,
+  'steel':    $type-steel,
+  'fairy':    $type-fairy,
+);
+
+// ------------------------------------------------------------
+// Efectividad
+// ------------------------------------------------------------
+$eff-immune-bg:    rgba(80, 80, 80, 0.25);
+$eff-immune-text:  $text-muted;
+$eff-quarter-bg:   rgba(226, 75, 74, 0.18);
+$eff-half-bg:      rgba(226, 75, 74, 0.28);
+$eff-weak-text:    #F09595;
+$eff-neutral-text: $text-secondary;
+$eff-double-bg:    rgba(63, 161, 41, 0.20);
+$eff-quad-bg:      rgba(63, 161, 41, 0.35);
+$eff-strong-text:  #7DC866;
+
+// ------------------------------------------------------------
+// Stat bars — color por valor (1–255)
+// ------------------------------------------------------------
+$stat-tier-1: #E84040;   // < 30
+$stat-tier-2: #F08030;   // 30–59
+$stat-tier-3: #F8D030;   // 60–79
+$stat-tier-4: #A8D050;   // 80–99
+$stat-tier-5: #78C850;   // 100+
+
+@function stat-color($value) {
+  @if      $value < 30  { @return $stat-tier-1; }
+  @else if $value < 60  { @return $stat-tier-2; }
+  @else if $value < 80  { @return $stat-tier-3; }
+  @else if $value < 100 { @return $stat-tier-4; }
+  @else                 { @return $stat-tier-5; }
+}

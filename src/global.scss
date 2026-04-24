@@ -1,13 +1,8 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
+// ============================================================
+// global.scss
+// Estilos globales + override del tema Ionic con Spectrowl
+// ============================================================
+@use './theme/variables' as *;
 
 /* Core CSS required for Ionic components to work properly */
 @import "@ionic/angular/css/core.css";
@@ -18,20 +13,86 @@
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
 
-/* Optional CSS utils that can be commented out */
+/* Optional CSS utils */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
 
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
+/* Dark mode — siempre activo */
+@import "@ionic/angular/css/palettes/dark.always.css";
 
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
-/* @import "@ionic/angular/css/palettes/dark.class.css"; */
-@import '@ionic/angular/css/palettes/dark.system.css';
+// ============================================================
+// Spectrowl — override Ionic
+// Incluimos .ion-palette-dark porque dark.always.css lo añade
+// al <html> con mayor especificidad que :root
+// ============================================================
+
+:root,
+.ion-palette-dark {
+  --ion-background-color:     #{$bg-primary};
+  --ion-background-color-rgb: 15, 15, 15;
+  --ion-text-color:           #{$text-primary};
+  --ion-text-color-rgb:       240, 240, 240;
+
+  --ion-color-primary:          #{$accent};
+  --ion-color-primary-rgb:      63, 161, 41;
+  --ion-color-primary-contrast: #{$accent-contrast};
+  --ion-color-primary-shade:    #358A22;
+  --ion-color-primary-tint:     #52B43C;
+
+  --ion-color-secondary:          #{$accent-secondary};
+  --ion-color-secondary-rgb:      232, 116, 42;
+  --ion-color-secondary-contrast: #{$accent-secondary-contrast};
+  --ion-color-secondary-shade:    #C85E1A;
+  --ion-color-secondary-tint:     #F08C50;
+
+  --ion-border-color:         #{$border};
+  --ion-tab-bar-border-color: #{$border-md};
+}
+
+:root.ios,
+:root.md,
+.ion-palette-dark.ios,
+.ion-palette-dark.md {
+  --ion-card-background:    #{$bg-secondary};
+  --ion-item-background:    #{$bg-secondary};
+  --ion-toolbar-background: #{$bg-secondary};
+  --ion-tab-bar-background: #{$bg-secondary};
+
+  --ion-color-step-50:  #{$bg-secondary};
+  --ion-color-step-100: #{$bg-tertiary};
+  --ion-color-step-150: #{$bg-card};
+  --ion-color-step-200: #{$bg-card};
+  --ion-color-step-350: #{$text-muted};
+  --ion-color-step-500: #{$text-secondary};
+  --ion-color-step-650: #{$text-secondary};
+  --ion-color-step-800: #{$text-primary};
+  --ion-color-step-900: #{$text-primary};
+  --ion-color-step-950: #{$text-primary};
+}
+
+// ============================================================
+// Spectrowl — utilidades globales
+// ============================================================
+
+// Type badges
+@each $type, $color in $type-colors {
+  .badge-#{$type} {
+    background: $color;
+    color: white;
+    padding: 5px 3px;
+    border-radius: $radius-pill;
+    font-size: 12px;
+    font-weight: 500;
+  }
+}
+
+// Effectiveness chips
+.eff-immune  { background: $eff-immune-bg;  color: $eff-immune-text;  border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
+.eff-quarter { background: $eff-quarter-bg; color: $eff-weak-text;    border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
+.eff-half    { background: $eff-half-bg;    color: $eff-weak-text;    border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
+.eff-neutral { background: transparent;     color: $eff-neutral-text; border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
+.eff-double  { background: $eff-double-bg;  color: $eff-strong-text;  border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
+.eff-quad    { background: $eff-quad-bg;    color: $eff-strong-text;  border-radius: $radius-pill; padding: 3px 10px; font-size: 12px; }
