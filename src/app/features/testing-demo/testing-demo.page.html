@@ -1,0 +1,94 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-title>testing-demo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">testing-demo</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-grid>
+    <ion-row>
+      @for (type of types; track $index) {
+        <ion-col size=2.4>
+          <app-type-badge
+           type="{{type}}"
+           [showIcon]="true"
+           />
+        </ion-col>
+      }
+    </ion-row>
+
+    <ion-row>
+      @for (amount of effectivenessAmounts; track $index) {
+        <ion-col size=2>
+          <app-effectiveness-chip 
+            [amount]="amount" 
+            />
+        </ion-col>
+      }
+    </ion-row>
+
+    @for (stat of stats; track $index) {
+      <app-stat-bar 
+        [label]="stat['label']"
+        [value]="stat['value']"
+        [max]="STAT_MAX_VAL"
+        />
+    }
+
+    <ion-row>
+      @for (pokemon of pokemonsForSprites; track $index) {
+        <ion-col size="2.4" class="ion-justify-content-center">
+          <app-pokemon-sprite
+            [id]="pokemon.id"
+            gender="male"
+            side="front"
+            [shiny]="false"
+            />
+        </ion-col>
+      }
+    </ion-row>
+
+    <ion-row>
+      <ion-col size="12">
+        <ion-text>Decidueye:</ion-text>
+      </ion-col>
+      <ion-col size="4" class="weak">
+        @for (item of weaknesses; track $index) {
+          {{ item[0] + ' - ' + item[1] }}
+          <br />
+        }
+      </ion-col>
+      <ion-col size="4" class="resist">
+        @for (item of resistances; track $index) {
+          {{ item[0] + ' - ' + item[1] }}
+          <br />
+        }
+      </ion-col>
+      <ion-col size="4" class="immune">
+        @for (item of immunities; track $index) {
+          {{ item[0] + ' - ' + item[1] }}
+          <br />
+        }
+      </ion-col>
+    </ion-row>
+
+    <ion-row>
+      @for (pokemon of pokemons; track $index) {
+        <ion-col size="4">
+          <app-pokemon-card
+            [id]="pokemon.id"
+            [name]="pokemon.name"
+            [types]="pokemon.types"
+            [gen]="pokemon.gen"
+            />
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-content>

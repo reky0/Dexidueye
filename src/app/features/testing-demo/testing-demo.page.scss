@@ -1,0 +1,13 @@
+@use "theme/variables.scss" as *;
+
+.weak {
+    color: $eff-strong-text;
+}
+
+.resist {
+    color: $eff-weak-text;
+}
+
+.immune {
+    color: $eff-immune-text;
+}
