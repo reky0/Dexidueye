@@ -1,0 +1,33 @@
+<ion-card class="ion-padding">
+  <ion-grid>
+    <ion-row class="ion-no-padding ion-justify-content-center">
+      <ion-col size="4" class="ion-no-padding ion-text-start">
+        #{{ id }}
+      </ion-col>
+      <ion-col size="8" class="ion-no-padding ion-text-end">
+        {{ name.toUpperCase() }}
+      </ion-col>
+      <ion-col size="12" class="ion-text-start ion-no-padding ion-padding-top">
+        <app-gen-badge [gen]="gen" />
+      </ion-col>
+    </ion-row>
+    <ion-row>
+      <ion-col>
+        <app-pokemon-sprite
+          [id]="id"
+          />
+      </ion-col>
+    </ion-row>
+    <ion-row class="ion-justify-content-center">
+      @for (type of types; track $index) {
+        <ion-col size="3.5" class="ion-text-center">
+          <app-type-badge
+            [type]="type"
+            [showIcon]="true"
+            [onlyIcon]="true"
+            />
+        </ion-col>
+      }
+    </ion-row>
+  </ion-grid>
+</ion-card>
