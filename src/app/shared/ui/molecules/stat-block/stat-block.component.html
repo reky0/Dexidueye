@@ -1,0 +1,28 @@
+<ion-grid>
+  @for (stat of stats; track $index) {
+    <ion-row>
+      <ion-col>
+        <app-stat-bar
+          [label]="stat.stat.name"
+          [value]="stat.base_stat"
+          />
+          <!-- <app-stat-bar
+            [label]="stat.label"
+            [value]="stat.value"
+            /> -->
+      </ion-col>
+    </ion-row>
+  }
+
+  @if (BST) {
+    <ion-row> 
+      <ion-col>
+        <app-stat-bar
+          [label]="'Total'"
+          [value]="BST"
+          [showBar]="false"
+          />
+      </ion-col>
+    </ion-row>
+  }
+</ion-grid>
