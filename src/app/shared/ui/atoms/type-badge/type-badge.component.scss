@@ -47,13 +47,17 @@ ion-badge {
 
   // ── Modo solo icono: contenedor circular 1:1 ──────────────
   &.badge--only-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 50%; // refuerza el pill de global.scss
+    width: auto;
+    height: auto;
+    padding: 8px; // el padding define el tamaño real
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
 
     .badge__icon {
-      width: 18px;
-      height: 18px;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 1 / 1;
+      display: block;
     }
   }
 }
