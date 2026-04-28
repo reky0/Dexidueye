@@ -1,0 +1,92 @@
+@use 'theme/variables' as *;
+@use 'theme/breakpoints' as *;
+
+:host {
+    display: block;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+
+    cursor: pointer;
+
+    &:hover {
+        z-index: 10;
+    }
+}
+
+ion-card.move-card {
+    margin: 0;
+    padding: 0;
+    backdrop-filter: $glass-blur;
+    -webkit-backdrop-filter: $glass-blur;
+    box-shadow: $glass-shadow;
+    transform: scale(1);
+    transform-origin: top center;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease;
+
+    ion-grid {
+        border-radius: inherit;
+        overflow: hidden;
+    }
+
+    &:hover {
+        transform: scale(1.1);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.6),
+            0 2px 8px rgba(0, 0, 0, 0.4);
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+}
+
+.move-card__name {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.move-card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 11px;
+    line-height: 1.5;
+    color: $text-secondary;
+    height: calc(11px * 1.5 * 4); // 66px — fijo para todas las cards
+
+    @media (min-width: $grid-breakpoint-xl) {
+        -webkit-line-clamp: 2;
+        height: calc(11px * 1.5 * 2);
+    }
+}
+
+.move-card__stats-row {
+    border-top: 1px solid $border;
+}
+
+.move-card__stat-label {
+    font-size: 9px;
+    font-weight: 600;
+    color: $text-secondary;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+}
+
+.move-card__stat-value {
+    font-size: 13px;
+    font-weight: 700;
+    color: $text-primary;
+}
+
+.move-card__category-icon {
+    width: 100%;
+    object-fit: contain;
+}
