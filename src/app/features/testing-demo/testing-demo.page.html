@@ -80,14 +80,48 @@
 
     <ion-row>
       @for (pokemon of pokemons; track $index) {
-        <ion-col size="4">
+        <ion-col size="6" sizeMd="3" sizeXl="2" class="ion-no-margin">
           <app-pokemon-card
             [id]="pokemon.id"
             [name]="pokemon.name"
             [types]="pokemon.types"
             [gen]="pokemon.gen"
+            [variant]="'grid'"
             />
         </ion-col>
+      }
+    </ion-row>
+    <ion-row>
+      @for (pokemon of pokemons; track $index) {
+        <ion-col size="6" class="ion-no-margin">
+          <app-pokemon-card
+            [id]="pokemon.id"
+            [name]="pokemon.name"
+            [types]="pokemon.types"
+            [gen]="pokemon.gen"
+            [variant]="'list'"
+            />
+        </ion-col>
+      }
+    </ion-row>
+
+    <ion-row>
+      <app-stat-block
+        [stats]="blissey?.stats"
+        />
+    </ion-row>
+
+    <ion-row class="ion-padding">
+      @for (move of moves; track $index) {
+        <ion-col size="6" sizeMd="4" sizeLg="3">
+          <app-move-card
+            [move]="move"
+            />
+        </ion-col>
+      }
+
+      @if (moves == undefined) {
+        a
       }
     </ion-row>
   </ion-grid>

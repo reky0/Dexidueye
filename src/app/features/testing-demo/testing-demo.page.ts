@@ -8,15 +8,17 @@ import { StatBarComponent } from 'src/app/shared/ui/atoms/stat-bar/stat-bar.comp
 import { PokemonSpriteComponent } from "src/app/shared/ui/atoms/pokemon-sprite/pokemon-sprite.component";
 import { TypeChartService } from 'src/app/core/services/type-chart.service';
 import { PokeAPIService } from 'src/app/core/services/pokeapi.service';
-import { ENDPOINTS } from 'pokenode-ts';
+import { ENDPOINTS, Move, Pokemon } from 'pokenode-ts';
 import { PokemonCardComponent } from "src/app/shared/ui/molecules/pokemon-card/pokemon-card.component";
+import { StatBlockComponent } from "src/app/shared/ui/molecules/stat-block/stat-block.component";
+import { MoveCardComponent } from "src/app/shared/ui/molecules/move-card/move-card.component";
 
 @Component({
   selector: 'app-testing-demo',
   templateUrl: './testing-demo.page.html',
   styleUrls: ['./testing-demo.page.scss'],
   standalone: true,
-  imports: [IonText, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, TypeBadgeComponent, IonGrid, IonCol, EffectivenessChipComponent, StatBarComponent, PokemonSpriteComponent, PokemonCardComponent]
+  imports: [IonText, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, TypeBadgeComponent, IonGrid, IonCol, EffectivenessChipComponent, StatBarComponent, PokemonSpriteComponent, PokemonCardComponent, StatBlockComponent, MoveCardComponent]
 })
 export class TestingDemoPage implements OnInit {
   typeChartService = inject(TypeChartService);
@@ -46,14 +48,14 @@ export class TestingDemoPage implements OnInit {
   ]
 
   pokemonsForSprites = [
-    { id: 25, gen: 1}, 
-    { id: 643, gen: 5},
-    { id: 681, gen: 6},
-    { id: 722, gen: 7}, 
-    { id: 725, gen: 7}, 
-    { id: 730, gen: 7}, 
-    { id: 791, gen: 7}, 
-    { id: 792, gen: 7}
+    { id: 25, gen: 1 },
+    { id: 643, gen: 5 },
+    { id: 681, gen: 6 },
+    { id: 722, gen: 7 },
+    { id: 725, gen: 7 },
+    { id: 730, gen: 7 },
+    { id: 791, gen: 7 },
+    { id: 792, gen: 7 }
   ]
 
   defenderTypes = ['grass', 'ghost']
@@ -70,61 +72,65 @@ export class TestingDemoPage implements OnInit {
   }
 
   pokemons = [
-    { 
-      id: 132, 
-      name: 'ditto', 
-      types: ['normal'], 
+    {
+      id: 132,
+      name: 'ditto',
+      types: ['normal'],
       gen: 1
     },
-    { 
-      id: 201, 
-      name: 'unown', 
-      types: ['psychic'], 
+    {
+      id: 201,
+      name: 'unown',
+      types: ['psychic'],
       gen: 2
     },
-    { 
-      id: 306, 
-      name: 'aggron', 
-      types: ['steel', 'rock'], 
+    {
+      id: 306,
+      name: 'aggron',
+      types: ['steel', 'rock'],
       gen: 3
     },
-    { 
-      id: 445, 
-      name: 'garchomp', 
-      types: ['dragon', 'ground'], 
+    {
+      id: 445,
+      name: 'garchomp',
+      types: ['dragon', 'ground'],
       gen: 4
     },
-    { 
-      id: 609, 
-      name: 'chandelure', 
-      types: ['ghost', 'fire'], 
+    {
+      id: 609,
+      name: 'chandelure',
+      types: ['ghost', 'fire'],
       gen: 5
     },
-    { 
-      id: 658, 
-      name: 'greninja', 
-      types: ['water', 'dark'], 
+    {
+      id: 658,
+      name: 'greninja',
+      types: ['water', 'dark'],
       gen: 6
     },
-    { 
-      id: 724, 
-      name: 'decidueye', 
-      types: ['grass', 'ghost'], 
+    {
+      id: 724,
+      name: 'decidueye',
+      types: ['grass', 'ghost'],
       gen: 7
     },
-    { 
-      id: 823, 
-      name: 'corviknight', 
-      types: ['flying', 'steel'], 
+    {
+      id: 823,
+      name: 'corviknight',
+      types: ['flying', 'steel'],
       gen: 8
     },
-    { 
-      id: 1000, 
-      name: 'gholdengo', 
-      types: ['steel', 'ghost'], 
+    {
+      id: 1000,
+      name: 'gholdengo',
+      types: ['steel', 'ghost'],
       gen: 9
     }
   ]
+
+  blissey: Pokemon | undefined;
+
+  moves: Move[] = [];
 
   constructor() { }
 
@@ -139,6 +145,17 @@ export class TestingDemoPage implements OnInit {
     this.pokeapiService.getPokemon('fakemon').subscribe({
       next: p => console.log(p),
       error: e => console.error('Capturado en componente:', e.status)
+    })
+
+    this.pokeapiService.getPokemon('blissey').subscribe(p => this.blissey = p)
+
+    this.pokeapiService.getList(ENDPOINTS.MOVE, 20, 500).subscribe(results => {
+      results.results.forEach(res => {
+        this.pokeapiService.getMove(res.name).subscribe({
+          next: m => this.moves?.push(m),
+          error: e => console.error('Capturado en componente:', e.status)
+        })
+      })
     })
   }
 }
