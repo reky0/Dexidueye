@@ -12,6 +12,7 @@ export class StatBarComponent implements OnInit {
   @Input() label: string = '';
   @Input() value: number = 0;
   @Input() max: number = 255;
+  @Input() showBar: boolean = true;
 
   constructor() { }
 

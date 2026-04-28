@@ -1,7 +1,16 @@
 <div class="stat-bar">
-  <ion-text class="stat-bar__label">{{ label }}</ion-text>
-  <div class="stat-bar__track">
-    <div class="stat-bar__fill" [style.width.%]="percentage" [style.background]="color"></div>
-  </div>
-  <ion-text class="stat-bar__value">{{ value }}</ion-text>
+  @if (showBar) {
+    <ion-text class="stat-bar__label ion-text-capitalize">
+      {{ label.replace('special-', 'sp.').replace('.attack', '.atk').replace('.defense', '.def') }}
+    </ion-text>
+    <ion-text class="stat-bar__value">{{ value }}</ion-text>
+    <div class="stat-bar__track">
+      <div class="stat-bar__fill" [style.width.%]="percentage" [style.background]="color"></div>
+    </div>
+  } @else {
+    <ion-text class="stat-bar__label--nobar ion-text-capitalize">
+      {{ label.replace('special-', 'sp.').replace('.attack', '.atk').replace('.defense', '.def') }}
+    </ion-text>
+    <ion-text class="stat-bar__value--nobar">{{ value }}</ion-text>
+  }
 </div>
