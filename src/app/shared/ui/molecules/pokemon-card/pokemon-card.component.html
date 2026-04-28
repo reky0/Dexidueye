@@ -1,33 +1,47 @@
-<ion-card class="ion-padding">
-  <ion-grid>
-    <ion-row class="ion-no-padding ion-justify-content-center">
-      <ion-col size="4" class="ion-no-padding ion-text-start">
-        #{{ id }}
-      </ion-col>
-      <ion-col size="8" class="ion-no-padding ion-text-end">
-        {{ name.toUpperCase() }}
-      </ion-col>
-      <ion-col size="12" class="ion-text-start ion-no-padding ion-padding-top">
-        <app-gen-badge [gen]="gen" />
-      </ion-col>
-    </ion-row>
-    <ion-row>
-      <ion-col>
-        <app-pokemon-sprite
-          [id]="id"
-          />
-      </ion-col>
-    </ion-row>
-    <ion-row class="ion-justify-content-center">
-      @for (type of types; track $index) {
-        <ion-col size="3.5" class="ion-text-center">
-          <app-type-badge
-            [type]="type"
-            [showIcon]="true"
-            [onlyIcon]="true"
-            />
+<ion-card class="pokemon-card" [class.pokemon-card--list]="variant === 'list'">
+
+  <div class="card__type-stripe" [class]="stripeClass" [title]="typesLabel">
+    @for (type of types; track $index) {
+      <img
+        class="stripe__icon"
+        [src]="'assets/types/icon/' + type.toLowerCase() + '.png'"
+        [alt]="type"
+      />
+    }
+  </div>
+
+  @if (variant === 'grid') {
+    <ion-grid class="ion-padding card__grid">
+      <ion-row class="ion-no-padding">
+        <ion-col class="ion-no-padding">
+          #{{ id }}
         </ion-col>
-      }
-    </ion-row>
-  </ion-grid>
+        <ion-col class="ion-no-padding ion-text-end ion-text-uppercase pokemon-name">
+          <ion-text type="primary"> {{ name }} </ion-text>
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col>
+          <app-pokemon-sprite [id]="id" />
+        </ion-col>
+      </ion-row>
+      <ion-row>
+        <ion-col class="ion-text-center">
+          <app-gen-badge [gen]="gen" />
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  }
+
+  @if (variant === 'list') {
+    <div class="card__list">
+      <app-pokemon-sprite class="list__sprite" [id]="id" />
+      <div class="list__info">
+        <span class="list__number">#{{ id }}</span>
+        <span class="pokemon-name ion-text-uppercase">{{ name }}</span>
+      </div>
+      <app-gen-badge [gen]="gen" />
+    </div>
+  }
+
 </ion-card>

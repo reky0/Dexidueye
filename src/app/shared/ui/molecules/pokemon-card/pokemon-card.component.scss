@@ -1,0 +1,148 @@
+@use 'theme/variables' as *;
+
+:host {
+  display: contents;
+  cursor: pointer;
+}
+
+// ── Card base ────────────────────────────────────────────────
+ion-card.pokemon-card {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+
+  background: $glass-bg;
+  backdrop-filter: $glass-blur;
+  -webkit-backdrop-filter: $glass-blur;
+  border: 1px solid $glass-border;
+  border-top-color: $glass-border-top;
+  box-shadow: $glass-shadow;
+  --background: transparent;
+    transition: .2s;
+
+  &:hover {
+    background: $accent-soft;
+  }
+}
+
+.pokemon-name {
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: $text-primary;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+// ── Stripe ───────────────────────────────────────────────────
+.card__type-stripe {
+  width: 6px;
+  flex-shrink: 0;
+  align-self: stretch;
+  overflow: hidden;
+  transition: width 0.25s ease;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.stripe__icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+  opacity: 0;
+  flex-shrink: 0;
+  filter: brightness(0) invert(1);
+  transition: opacity 0.15s ease 0s;
+}
+
+// ── Variante grid ────────────────────────────────────────────
+ion-card.pokemon-card:not(.pokemon-card--list) {
+  .card__type-stripe {
+    width: 36px; // siempre expandido en grid
+
+    .stripe__icon {
+      opacity: 1; // siempre visible
+    }
+  }
+
+  .card__grid {
+    flex: 1;
+    min-width: 0;
+  }
+}
+
+// ── Variante list ────────────────────────────────────────────
+ion-card.pokemon-card--list {
+  align-items: center;
+
+  .card__list {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 12px;
+    padding: 8px 12px;
+  }
+
+  .list__sprite {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+  }
+
+  .list__info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+    gap: 2px;
+  }
+
+  .list__number {
+    font-size: 10px;
+    color: $text-muted;
+    line-height: 1;
+  }
+
+  &:hover {
+    .card__type-stripe {
+      width: 36px;
+    }
+
+    .stripe__icon {
+      opacity: 1;
+      transition: opacity 0.15s ease 0.15s;
+    }
+  }
+}
+
+// ── Gradientes de tipos ──────────────────────────────────────
+@each $type, $color in $type-colors {
+  .card__type-stripe--#{$type} {
+    background: $color;
+  }
+}
+
+@each $type1, $color1 in $type-colors {
+  @each $type2, $color2 in $type-colors {
+    @if $type1 !=$type2 {
+      .card__type-stripe--#{$type1}--#{$type2} {
+        background: linear-gradient(180deg,
+          #{$color1} 0%,
+          #{$color1} calc(50% - 1px),
+          #000000 calc(50% - 1px),
+          #000000 calc(50% + 1px),
+          #{$color2} calc(50% + 1px),
+          #{$color2} 100%);
+      }
+    }
+  }
+}
