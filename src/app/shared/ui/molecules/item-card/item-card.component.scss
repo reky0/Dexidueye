@@ -1,0 +1,118 @@
+@use 'theme/variables' as *;
+@use 'theme/breakpoints' as *;
+
+// breakpoint xl de Ionic
+$grid-breakpoint-xl: 1200px;
+
+:host {
+    display: block;
+    width: 100%;
+    position: relative;
+    z-index: 1;
+    transition: .2s;
+
+    &:hover {
+        z-index: 10;
+        cursor: pointer;
+    }
+}
+
+ion-card.item-card {
+    margin: 0;
+    padding: 0;
+    backdrop-filter: $glass-blur;
+    -webkit-backdrop-filter: $glass-blur;
+    box-shadow: $glass-shadow;
+    background: $glass-bg;
+    border: 1px solid $glass-border;
+    border-top-color: $glass-border-top;
+    transform: scale(1);
+    transform-origin: top center;
+    transition:
+        transform 0.15s ease,
+        box-shadow 0.15s ease,
+        background 0.2s ease;
+
+    ion-grid {
+        border-radius: inherit;
+        overflow: hidden;
+    }
+
+    &:hover {
+        transform: scale(1.05);
+        box-shadow:
+            0 8px 32px rgba(0, 0, 0, 0.6),
+            0 2px 8px rgba(0, 0, 0, 0.4);
+
+        background: $accent-soft;
+
+        transition:
+            transform 0.2s ease,
+            box-shadow 0.2s ease,
+            background 0.2s ease;
+
+        .item-card__name {
+            color: $accent-secondary;
+            font-size: 16px;
+            transition: .2s ease;
+        }
+
+        .item-card__sprite {
+            transform: scale(1.5);
+            transition: .2s ease;
+        }
+    }
+
+    &:active {
+        transform: scale(1.02);
+    }
+}
+
+.item-card__sprite {
+    width: 40px;
+    height: 40px;
+
+    transform: scale(1);
+    transition: .1s ease;
+}
+
+.item-card__name {
+    display: block;
+    font-size: 14px;
+    font-weight: 700;
+    color: $text-primary;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transform: scale(1);
+    transition: .1s ease;
+}
+
+.item-card__category {
+    display: block;
+    font-size: 10px;
+    font-weight: 500;
+    color: $text-muted;
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.item-card__description {
+    display: -webkit-box;
+    -webkit-line-clamp: 4;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    font-size: 12px;
+    line-height: 1.5;
+    color: $text-secondary;
+    height: calc(12px * 1.5 * 4);
+
+    @media (min-width: $grid-breakpoint-xl) {
+        -webkit-line-clamp: 2;
+        height: calc(12px * 1.5 * 2);
+    }
+}

@@ -1,0 +1,23 @@
+<ion-card class="item-card">
+  <ion-grid class="ion-padding">
+
+    <!-- Fila 1: sprite + nombre + categoría -->
+    <ion-row class="ion-align-items-center ion-no-padding ion-margin-bottom">
+      <ion-col size="auto" class="ion-no-padding ion-margin-end">
+        <ion-img class="item-card__sprite" [src]="sprite" [alt]="name" />
+      </ion-col>
+      <ion-col class="ion-no-padding ion-text-capitalize">
+        <ion-text class="item-card__name">{{ name }}</ion-text>
+        <ion-text class="item-card__category ion-text-uppercase">{{ category }}</ion-text>
+      </ion-col>
+    </ion-row>
+
+    <!-- Fila 2: descripción -->
+    <ion-row class="ion-no-padding">
+      <ion-col class="ion-no-padding">
+        <ion-text class="item-card__description">{{ description }}</ion-text>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-card>
