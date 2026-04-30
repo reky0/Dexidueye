@@ -1,0 +1,22 @@
+<ion-card class="ability-card">
+  <ion-grid class="ion-padding">
+
+    <ion-row class="ion-align-items-center ion-no-padding ion-margin-bottom">
+      <ion-col class="ion-no-padding">
+        <ion-text class="ability-card__name">{{ name.toUpperCase() }}</ion-text>
+      </ion-col>
+      @if (gen > 0) {
+        <ion-col size="auto" class="ion-no-padding">
+          <app-gen-badge [gen]="gen" />
+        </ion-col>
+      }
+    </ion-row>
+
+    <ion-row class="ion-no-padding">
+      <ion-col class="ion-no-padding">
+        <ion-text class="ability-card__description">{{ description }}</ion-text>
+      </ion-col>
+    </ion-row>
+
+  </ion-grid>
+</ion-card>
