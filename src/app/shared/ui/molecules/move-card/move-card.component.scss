@@ -40,6 +40,10 @@ ion-card.move-card {
             transform 0.2s ease,
             box-shadow 0.2s ease;
     }
+
+    &:active {
+        transform: scale(1.067);
+    }
 }
 
 .move-card__name {

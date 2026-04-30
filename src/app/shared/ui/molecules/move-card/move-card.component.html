@@ -10,7 +10,7 @@
         <ion-text class="move-card__name">{{ move.name.toUpperCase().replace('-', ' ') }}</ion-text>
       </ion-col>
       <ion-col size="auto" class="ion-no-padding">
-        <app-type-badge [type]="type" [showIcon]="true" />
+        <app-type-badge [type]="type" [showIcon]="true" [onlyIcon]="isSmall()" />
       </ion-col>
     </ion-row>
 
@@ -20,23 +20,22 @@
       </ion-col>
     </ion-row>
 
-    <ion-row class="ion-align-items-center ion-no-padding ion-padding-top ion-text-center move-card__stats-row">
-      <ion-col size="3" class="ion-no-padding">
+    <ion-row class="ion-align-items-end ion-no-padding ion-padding-top ion-text-center move-card__stats-row">
+      <ion-col size="3" sizeXl="3.5" class="ion-no-padding">
         <ion-text class="move-card__stat-label">PWR</ion-text><br/>
         <ion-text class="move-card__stat-value">{{ power }}</ion-text>
       </ion-col>
-      <ion-col size="3" class="ion-no-padding">
+      <ion-col size="3" sizeXl="3.5" class="ion-no-padding">
         <ion-text class="move-card__stat-label">ACC</ion-text><br/>
         <ion-text class="move-card__stat-value">{{ accuracy }}</ion-text>
       </ion-col>
-      <ion-col size="3" class="ion-no-padding">
+      <ion-col size="3" sizeXl="3.5" class="ion-no-padding">
         <ion-text class="move-card__stat-label">PP</ion-text><br/>
         <ion-text class="move-card__stat-value">{{ pp }}</ion-text>
       </ion-col>
-      <ion-col size="3" class="ion-no-padding ion-align-items-end">
+      <ion-col size="3" sizeXl="1.5" class="ion-no-padding">
         <img [src]="categoryIcon" [alt]="category" class="move-card__category-icon" />
       </ion-col>
     </ion-row>
-
   </ion-grid>
 </ion-card>

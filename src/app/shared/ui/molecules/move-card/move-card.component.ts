@@ -1,9 +1,10 @@
-import { Component, Input } from '@angular/core';
+import { Component, inject, Input } from '@angular/core';
 import { Move } from 'pokenode-ts';
 import {
   IonCard, IonGrid, IonRow, IonCol, IonText
 } from '@ionic/angular/standalone';
 import { TypeBadgeComponent } from '../../atoms/type-badge/type-badge.component';
+import { BreakpointService } from 'src/app/core/services/breakpoint.service';
 
 const TYPE_COLORS: Record<string, string> = {
   normal:   '#9FA19F',
@@ -34,6 +35,9 @@ const TYPE_COLORS: Record<string, string> = {
   imports: [IonCard, IonGrid, IonRow, IonCol, IonText, TypeBadgeComponent],
 })
 export class MoveCardComponent {
+  private breakpoints = inject(BreakpointService);
+  readonly isSmall = this.breakpoints.isMdAndBelow;
+  
   @Input() move!: Move;
 
   get type(): string {
