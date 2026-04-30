@@ -9,7 +9,8 @@ import type {
   Item as PokeItem,
   Move,
   Pokemon,
-  NamedAPIResourceList
+  NamedAPIResourceList,
+  PokemonSpecies
 } from 'pokenode-ts'
 import { catchError, Observable, throwError } from 'rxjs';
 
@@ -24,6 +25,11 @@ export class PokeAPIService {
   getPokemon(nameOrId: string | number): Observable<Pokemon> {
     return this.http.get<Pokemon>(`${BaseURL.REST}/${ENDPOINTS.POKEMON}/${nameOrId}`).
       pipe(catchError(e => this.handleError(e)));
+  }
+
+  getPokemonSpecies(id: number | string): Observable<PokemonSpecies> {
+    return this.http.get<PokemonSpecies>(`${BaseURL.REST}/${ENDPOINTS.POKEMON_SPECIES}/${id}`)
+      .pipe(catchError(this.handleError));
   }
 
   getMove(nameOrId: string | number): Observable<Move> {
@@ -54,6 +60,6 @@ export class PokeAPIService {
 
   private handleError(error: HttpErrorResponse): Observable<never> {
     console.error(`PokeAPI error [${error.status}]:`, error.message);
-    return throwError(() => error);    
+    return throwError(() => error);
   }
 }
