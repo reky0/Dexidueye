@@ -78,7 +78,7 @@
       </ion-col>
     </ion-row>
 
-    <ion-row>
+    <!-- <ion-row>
       @for (pokemon of pokemons; track $index) {
         <ion-col size="6" sizeMd="3" sizeXl="2" class="ion-no-margin">
           <app-pokemon-card
@@ -90,8 +90,8 @@
             />
         </ion-col>
       }
-    </ion-row>
-    <ion-row>
+    </ion-row> -->
+    <!-- <ion-row>
       @for (pokemon of pokemons; track $index) {
         <ion-col size="6" class="ion-no-margin">
           <app-pokemon-card
@@ -103,13 +103,38 @@
             />
         </ion-col>
       }
-    </ion-row>
+    </ion-row> -->
 
     <ion-row>
       <app-stat-block
         [stats]="blissey?.stats"
         />
     </ion-row>
+
+    <ion-row class="ion-padding">
+      @for (pokemon of pokemons; track $index) {
+        <ion-col size="6" sizeMd="4" sizeLg="3">
+          <app-pokemon-card
+            [pokemon]="pokemon"
+            [gen]="5"
+            />
+        </ion-col>
+      }
+
+      @for (pokemon of pokemons; track $index) {
+        <ion-col size="12" sizeMd="6" class="ion-no-margin">
+          <app-pokemon-card
+            [pokemon]="pokemon"
+            [gen]="5"
+            [variant]="'list'"
+            />
+        </ion-col>
+      }
+
+      @if (pokemons == undefined) {
+        a
+      }
+    </ion-row>    
 
     <ion-row class="ion-padding">
       @for (move of moves; track $index) {
@@ -121,6 +146,34 @@
       }
 
       @if (moves == undefined) {
+        a
+      }
+    </ion-row>
+
+    <ion-row class="ion-padding">
+      @for (item of items; track $index) {
+        <ion-col size="6" sizeMd="4" sizeLg="3">
+          <app-item-card
+            [item]="item"
+            />
+        </ion-col>
+      }
+
+      @if (items == undefined) {
+        a
+      }
+    </ion-row>
+
+    <ion-row class="ion-padding">
+      @for (ability of abilities; track $index) {
+        <ion-col size="6" sizeLg="4">
+          <app-ability-card
+            [ability]="ability"
+            />
+        </ion-col>
+      }
+
+      @if (abilities == undefined) {
         a
       }
     </ion-row>

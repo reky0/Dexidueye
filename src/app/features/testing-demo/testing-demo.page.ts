@@ -8,17 +8,20 @@ import { StatBarComponent } from 'src/app/shared/ui/atoms/stat-bar/stat-bar.comp
 import { PokemonSpriteComponent } from "src/app/shared/ui/atoms/pokemon-sprite/pokemon-sprite.component";
 import { TypeChartService } from 'src/app/core/services/type-chart.service';
 import { PokeAPIService } from 'src/app/core/services/pokeapi.service';
-import { ENDPOINTS, Move, Pokemon } from 'pokenode-ts';
+import { Ability, ENDPOINTS, Item, Move, Pokemon } from 'pokenode-ts';
 import { PokemonCardComponent } from "src/app/shared/ui/molecules/pokemon-card/pokemon-card.component";
 import { StatBlockComponent } from "src/app/shared/ui/molecules/stat-block/stat-block.component";
 import { MoveCardComponent } from "src/app/shared/ui/molecules/move-card/move-card.component";
+import { ItemCardComponent } from "src/app/shared/ui/molecules/item-card/item-card.component";
+import { AbilityCardComponent } from 'src/app/shared/ui/molecules/ability-card/ability-card.component';
+import { forkJoin } from 'rxjs';
 
 @Component({
   selector: 'app-testing-demo',
   templateUrl: './testing-demo.page.html',
   styleUrls: ['./testing-demo.page.scss'],
   standalone: true,
-  imports: [IonText, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, TypeBadgeComponent, IonGrid, IonCol, EffectivenessChipComponent, StatBarComponent, PokemonSpriteComponent, PokemonCardComponent, StatBlockComponent, MoveCardComponent]
+  imports: [IonText, IonRow, IonContent, IonHeader, IonTitle, IonToolbar, CommonModule, FormsModule, TypeBadgeComponent, IonGrid, IonCol, EffectivenessChipComponent, StatBarComponent, PokemonSpriteComponent, PokemonCardComponent, StatBlockComponent, MoveCardComponent, ItemCardComponent, AbilityCardComponent]
 })
 export class TestingDemoPage implements OnInit {
   typeChartService = inject(TypeChartService);
@@ -71,66 +74,69 @@ export class TestingDemoPage implements OnInit {
     return Object.entries(this.defenseSummary.immunities)
   }
 
-  pokemons = [
-    {
-      id: 132,
-      name: 'ditto',
-      types: ['normal'],
-      gen: 1
-    },
-    {
-      id: 201,
-      name: 'unown',
-      types: ['psychic'],
-      gen: 2
-    },
-    {
-      id: 306,
-      name: 'aggron',
-      types: ['steel', 'rock'],
-      gen: 3
-    },
-    {
-      id: 445,
-      name: 'garchomp',
-      types: ['dragon', 'ground'],
-      gen: 4
-    },
-    {
-      id: 609,
-      name: 'chandelure',
-      types: ['ghost', 'fire'],
-      gen: 5
-    },
-    {
-      id: 658,
-      name: 'greninja',
-      types: ['water', 'dark'],
-      gen: 6
-    },
-    {
-      id: 724,
-      name: 'decidueye',
-      types: ['grass', 'ghost'],
-      gen: 7
-    },
-    {
-      id: 823,
-      name: 'corviknight',
-      types: ['flying', 'steel'],
-      gen: 8
-    },
-    {
-      id: 1000,
-      name: 'gholdengo',
-      types: ['steel', 'ghost'],
-      gen: 9
-    }
-  ]
+  // pokemons = [
+  //   {
+  //     id: 132,
+  //     name: 'ditto',
+  //     types: ['normal'],
+  //     gen: 1
+  //   },
+  //   {
+  //     id: 201,
+  //     name: 'unown',
+  //     types: ['psychic'],
+  //     gen: 2
+  //   },
+  //   {
+  //     id: 306,
+  //     name: 'aggron',
+  //     types: ['steel', 'rock'],
+  //     gen: 3
+  //   },
+  //   {
+  //     id: 445,
+  //     name: 'garchomp',
+  //     types: ['dragon', 'ground'],
+  //     gen: 4
+  //   },
+  //   {
+  //     id: 609,
+  //     name: 'chandelure',
+  //     types: ['ghost', 'fire'],
+  //     gen: 5
+  //   },
+  //   {
+  //     id: 658,
+  //     name: 'greninja',
+  //     types: ['water', 'dark'],
+  //     gen: 6
+  //   },
+  //   {
+  //     id: 724,
+  //     name: 'decidueye',
+  //     types: ['grass', 'ghost'],
+  //     gen: 7
+  //   },
+  //   {
+  //     id: 823,
+  //     name: 'corviknight',
+  //     types: ['flying', 'steel'],
+  //     gen: 8
+  //   },
+  //   {
+  //     id: 1000,
+  //     name: 'gholdengo',
+  //     types: ['steel', 'ghost'],
+  //     gen: 9
+  //   }
+  // ]
 
   blissey: Pokemon | undefined;
 
+  pokemons: Pokemon[] = [];
   moves: Move[] = [];
+  items: Item[] = [];
+  abilities: Ability[] = [];
 
   constructor() { }
 
@@ -147,14 +153,41 @@ export class TestingDemoPage implements OnInit {
       error: e => console.error('Capturado en componente:', e.status)
     })
 
-    this.pokeapiService.getPokemon('blissey').subscribe(p => this.blissey = p)
+    this.pokeapiService.getList(ENDPOINTS.POKEMON, 20, 880).subscribe(results => {
+      const requests$ = results.results.map(res => this.pokeapiService.getPokemon(res.name));
+      
+      forkJoin(requests$).subscribe({
+        next: p => this.pokemons = p,
+        error: e => console.error('Capturado en componente:', e.status)
+      })
+    })
 
+    this.pokeapiService.getPokemon('blissey').subscribe(p => this.blissey = p)
+    
     this.pokeapiService.getList(ENDPOINTS.MOVE, 20, 500).subscribe(results => {
-      results.results.forEach(res => {
-        this.pokeapiService.getMove(res.name).subscribe({
-          next: m => this.moves?.push(m),
-          error: e => console.error('Capturado en componente:', e.status)
-        })
+      const requests$ = results.results.map(res => this.pokeapiService.getMove(res.name));
+      
+      forkJoin(requests$).subscribe({
+        next: m => this.moves = m,
+        error: e => console.error('Capturado en componente:', e.status)
+      })
+    })
+
+    this.pokeapiService.getList(ENDPOINTS.ITEM, 20, 0).subscribe(results => {
+      const requests$ = results.results.map(res => this.pokeapiService.getItem(res.name));
+      
+      forkJoin(requests$).subscribe({
+        next: i => this.items = i,
+        error: e => console.error('Capturado en componente:', e.status)
+      })
+    })
+
+    this.pokeapiService.getList(ENDPOINTS.ABILITY, 20, 150).subscribe(results => {
+      const requests$ = results.results.map(res => this.pokeapiService.getAbility(res.name));
+      
+      forkJoin(requests$).subscribe({
+        next: a => this.abilities = a,
+        error: e => console.error('Capturado en componente:', e.status)
       })
     })
   }
