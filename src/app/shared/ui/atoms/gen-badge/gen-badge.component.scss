@@ -14,15 +14,18 @@ $gen-colors: (
 
 @function gen-gradient($colors) {
   $n: length($colors);
-  $stops: ();
-  @for $i from 1 through $n {
-    $color: nth($colors, $i);
-    $from:  percentage(calc(($i - 1) / $n));
-    $to:    percentage(calc($i / $n));
-    $stops: append($stops, #{$color} #{$from}, comma);
-    $stops: append($stops, #{$color} #{$to},   comma);
-  }
-  @return linear-gradient(135deg, $stops);
+  $stops: (
+  );
+
+@for $i from 1 through $n {
+  $color: nth($colors, $i);
+  $from: percentage(calc(($i - 1) / $n));
+  $to: percentage(calc($i / $n));
+  $stops: append($stops, #{$color} #{$from}, comma);
+  $stops: append($stops, #{$color} #{$to}, comma);
+}
+
+@return linear-gradient(135deg, $stops);
 }
 
 :host {
