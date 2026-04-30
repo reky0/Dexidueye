@@ -4,43 +4,49 @@
     @for (type of types; track $index) {
       <img
         class="stripe__icon"
-        [src]="'assets/types/icon/' + type.toLowerCase() + '.png'"
+        [src]="'assets/types/icon/' + type + '.png'"
         [alt]="type"
       />
     }
   </div>
 
   @if (variant === 'grid') {
-    <ion-grid class="ion-padding card__grid">
-      <ion-row class="ion-no-padding">
-        <ion-col class="ion-no-padding">
-          #{{ id }}
-        </ion-col>
-        <ion-col class="ion-no-padding ion-text-end ion-text-uppercase pokemon-name">
-          <ion-text type="primary"> {{ name }} </ion-text>
-        </ion-col>
-      </ion-row>
-      <ion-row>
-        <ion-col>
-          <app-pokemon-sprite [id]="id" />
-        </ion-col>
-      </ion-row>
-      <ion-row>
-        <ion-col class="ion-text-center">
-          <app-gen-badge [gen]="gen" />
-        </ion-col>
-      </ion-row>
-    </ion-grid>
+    <div class="card__grid-wrapper">
+      <ion-grid class="ion-padding">
+        <ion-row class="ion-no-padding">
+          <ion-col size="4" class="ion-no-padding ion-text-start">
+            <ion-text class="pokemon-number">#{{ id }}</ion-text>
+          </ion-col>
+          <ion-col size="8" class="ion-no-padding ion-text-end">
+            <ion-text class="pokemon-name">{{ name.toUpperCase() }}</ion-text>
+          </ion-col>
+        </ion-row>
+        <ion-row class="ion-justify-content-center">
+          <ion-col size="auto">
+            <app-pokemon-sprite [id]="id" />
+          </ion-col>
+        </ion-row>
+        @if (gen > 0) {
+          <ion-row class="ion-text-center">
+            <ion-col class="ion-no-padding ion-padding-top">
+              <app-gen-badge [gen]="gen" />
+            </ion-col>
+          </ion-row>
+        }
+      </ion-grid>
+    </div>
   }
 
   @if (variant === 'list') {
     <div class="card__list">
       <app-pokemon-sprite class="list__sprite" [id]="id" />
       <div class="list__info">
-        <span class="list__number">#{{ id }}</span>
-        <span class="pokemon-name ion-text-uppercase">{{ name }}</span>
+        <ion-text class="pokemon-number">#{{ id }}</ion-text>
+        <ion-text class="pokemon-name">{{ name.toUpperCase() }}</ion-text>
       </div>
-      <app-gen-badge [gen]="gen" />
+      @if (gen > 0) {
+        <app-gen-badge [gen]="gen" />
+      }
     </div>
   }
 

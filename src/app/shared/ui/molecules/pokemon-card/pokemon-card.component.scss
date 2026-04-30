@@ -5,6 +5,11 @@
   cursor: pointer;
 }
 
+.card__grid-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
 // ── Card base ────────────────────────────────────────────────
 ion-card.pokemon-card {
   display: flex;
@@ -21,10 +26,18 @@ ion-card.pokemon-card {
   border-top-color: $glass-border-top;
   box-shadow: $glass-shadow;
   --background: transparent;
-    transition: .2s;
+  transition: .2s;
 
   &:hover {
     background: $accent-soft;
+  }
+
+  &:active {
+    transform: scale(.97);
+  }
+
+  ion-grid {
+    width: 100%;
   }
 }
 
@@ -75,6 +88,21 @@ ion-card.pokemon-card:not(.pokemon-card--list) {
   .card__grid {
     flex: 1;
     min-width: 0;
+  }
+
+  app-pokemon-sprite {
+    width: 96px;
+    height: 96px;
+
+    transform: scale(1);
+    transition: .1s ease;
+  }
+
+  &:hover {
+    app-pokemon-sprite {
+      transform: scale(1.3);
+      transition: .2s ease;
+    }
   }
 }
 

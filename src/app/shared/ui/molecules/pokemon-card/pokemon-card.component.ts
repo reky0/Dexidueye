@@ -1,30 +1,37 @@
-import { Component, Input, OnInit } from '@angular/core';
-import { IonCard, IonText, IonImg, IonGrid, IonRow, IonCol, IonRouterOutlet } from "@ionic/angular/standalone";
-import { ENDPOINTS } from 'pokenode-ts';
-import { PokemonSpriteComponent } from "../../atoms/pokemon-sprite/pokemon-sprite.component";
-import { TypeBadgeComponent } from "../../atoms/type-badge/type-badge.component";
-import { GenBadgeComponent } from "../../atoms/gen-badge/gen-badge.component";
+import { Component, Input } from '@angular/core';
+import { Pokemon } from 'pokenode-ts';
+import { IonCard, IonGrid, IonRow, IonCol, IonText } from '@ionic/angular/standalone';
+import { PokemonSpriteComponent } from '../../atoms/pokemon-sprite/pokemon-sprite.component';
+import { GenBadgeComponent } from '../../atoms/gen-badge/gen-badge.component';
 
 @Component({
   selector: 'app-pokemon-card',
   templateUrl: './pokemon-card.component.html',
   styleUrls: ['./pokemon-card.component.scss'],
-  imports: [IonRouterOutlet, IonCol, IonRow, IonImg, IonText, IonCard, PokemonSpriteComponent, IonGrid, TypeBadgeComponent, GenBadgeComponent],
+  standalone: true,
+  imports: [IonCard, IonGrid, IonRow, IonCol, IonText, PokemonSpriteComponent, GenBadgeComponent],
 })
-export class PokemonCardComponent implements OnInit {
-  @Input() id: number = 1;
-  @Input() name: string = "";
-  @Input() types: string[] = [];
+export class PokemonCardComponent {
+  @Input() pokemon!: Pokemon;
   @Input() gen: number = 0;
   @Input() variant: 'grid' | 'list' = 'grid';
 
-  constructor() { }
+  get id(): number {
+    return this.pokemon.id;
+  }
 
-  ngOnInit() { }
+  get name(): string {
+    return this.pokemon.name;
+  }
+
+  get types(): string[] {
+    return this.pokemon.types
+      .sort((a, b) => a.slot - b.slot)
+      .map(t => t.type.name);
+  }
 
   get stripeClass(): string {
-    const sanitized = this.types.map(t => t.toLowerCase());
-    return 'card__type-stripe--' + sanitized.join('--');
+    return 'card__type-stripe--' + this.types.join('--');
   }
 
   get typesLabel(): string {
