@@ -11,7 +11,7 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'testing-demo',
+    path: 'demo',
     loadComponent: () => import('./features/testing-demo/testing-demo.page').then( m => m.TestingDemoPage)
   },
 ];
